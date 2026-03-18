@@ -1,0 +1,42 @@
+Table pacientes {
+  id_paciente serial [pk]
+  cedula varchar [unique]
+  nombre_completo varchar
+  fecha_nacimiento date
+  tipo_sangre varchar
+}
+
+Table medicos {
+  id_medico serial [pk]
+  nombre_completo varchar
+  tarjeta_profesional varchar [unique]
+  especialidad varchar
+}
+
+Table citas_medicas {
+  id_cita serial [pk]
+  id_paciente int
+  id_medico int
+  fecha_hora timestamp
+  motivo_consulta varchar
+}
+
+Table historias_clinicas {
+  id_historia serial [pk]
+  id_cita int [unique]
+  diagnostico text
+  tratamiento text
+}
+
+Table monitoreo_signos_vitales {
+  id_monitoreo serial [pk]
+  id_paciente int
+  frecuencia_cardiaca int
+  temperatura decimal
+  fecha_hora_lectura timestamp
+}
+
+Ref: citas_medicas.id_paciente > pacientes.id_paciente
+Ref: citas_medicas.id_medico > medicos.id_medico
+Ref: historias_clinicas.id_cita > citas_medicas.id_cita
+Ref: monitoreo_signos_vitales.id_paciente > pacientes.id_paciente
